@@ -78,5 +78,13 @@ resource "aws_bedrockagentcore_browser" "bedrockagentcore_browsers" {
       }
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 

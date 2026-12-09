@@ -31,6 +31,9 @@ Optional:
         - s3_location (optional, block):
             - bucket (required)
             - prefix (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -73,6 +76,10 @@ EOT
         prefix = string
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
 }
 
